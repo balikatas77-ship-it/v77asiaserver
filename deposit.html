@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V77 Asia — Deposit XRP $2000</title>
+  <meta name="description" content="Halaman deposit kripto XRP senilai $2000. Klik tombol untuk menerima deposit." />
+  <meta name="keywords" content="deposit, kripto, XRP, $2000, modern, elegan" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="http://localhost:5500/deposit.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="V77 Asia — Deposit XRP $2000" />
+  <meta property="og:description" content="Halaman deposit kripto XRP senilai $2000. Klik tombol untuk menerima deposit." />
+  <meta property="og:url" content="http://localhost:5500/deposit.html" />
+  <meta property="og:image" content="http://localhost:5500/assets/favicon.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="V77 Asia — Deposit XRP $2000" />
+  <meta name="twitter:description" content="Halaman deposit kripto XRP senilai $2000. Klik tombol untuk menerima deposit." />
+  <meta name="twitter:image" content="http://localhost:5500/assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
+  <link href="assets/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-gradient" data-page="deposit">
+  <header class="container py-4 d-flex justify-content-between align-items-center">
+    <a href="#" class="d-inline-flex align-items-center text-decoration-none brand">
+      <img src="assets/logo.svg" alt="V77 Asia" height="36" class="me-2" />
+      <span class="fw-bold brand-text">V77 Asia</span>
+    </a>
+    <a href="index.html" class="btn btn-outline-light btn-sm">Keluar</a>
+  </header>
+
+  <main class="container py-3">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+        <div class="card glass-card shadow-lg border-0">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex align-items-center mb-3">
+              <img src="assets/favicon.svg" alt="XRP" width="32" height="32" class="me-2" />
+              <h1 class="h4 fw-bold mb-0">Deposit Kripto — XRP</h1>
+              <span id="statusBadge" class="badge bg-warning text-dark ms-3">Pending</span>
+            </div>
+            <p class="text-secondary mb-4">Jumlah yang akan didepositkan: <strong class="text-dark">$2000</strong></p>
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-md-6">
+                <div class="p-3 rounded-3 bg-soft">
+                  <div class="d-flex justify-content-between">
+                    <span class="text-secondary">Aset</span>
+                    <span class="fw-semibold">XRP</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="p-3 rounded-3 bg-soft">
+                  <div class="d-flex justify-content-between">
+                    <span class="text-secondary">Nilai USD</span>
+                    <span class="fw-semibold">$2000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button id="depositBtn" class="btn btn-primary btn-lg w-100">Deposit Now</button>
+            <p class="text-secondary small mt-3 text-center">Klik tombol untuk menerima deposit senilai $2000.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast sukses elegan -->
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="successToast" class="toast toast-modern" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <img src="assets/favicon.svg" class="rounded me-2" alt="icon" width="20" height="20" />
+        <strong class="me-auto">Deposit Berhasil</strong>
+        <small>Baru saja</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">Deposite receive 2000$</div>
+    </div>
+  </div>
+
+  <!-- Modal Sukses -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="successModalLabel">Deposit Berhasil</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Deposite receive 2000$
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container py-4 text-center text-secondary small">
+    © <span id="year"></span> V77 Asia • Semua hak dilindungi.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/scripts.js"></script>
+</body>
+</html>
