@@ -60,4 +60,103 @@
       });
     }
   }
+  if (page === 'verify') {
+    const form = document.getElementById('kycForm');
+    const idCardFile = document.getElementById('idCardFile');
+    const selfieFile = document.getElementById('selfieFile');
+    const idCardPreview = document.getElementById('idCardPreview');
+    const selfiePreview = document.getElementById('selfiePreview');
+
+    // Preview gambar
+    const showPreview = (input, imgEl) => {
+      input?.addEventListener('change', () => {
+        const file = input.files?.[0];
+        if (!file) { imgEl.style.display = 'none'; return; }
+        const reader = new FileReader();
+        reader.onload = e => { imgEl.src = e.target.result; imgEl.style.display = 'block'; };
+        reader.readAsDataURL(file);
+      });
+    };
+    showPreview(idCardFile, idCardPreview);
+    showPreview(selfieFile, selfiePreview);
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const bankReceiver = document.getElementById('bankReceiver').value.trim();
+      const accountNumber = document.getElementById('accountNumber').value.trim();
+      const recipientName = document.getElementById('recipientName').value.trim();
+      const nik = document.getElementById('nik').value.trim();
+      const fullName = document.getElementById('fullName').value.trim();
+      const dob = document.getElementById('dob').value;
+      const address = document.getElementById('address').value.trim();
+
+      // Validasi sederhana
+      const errors = [];
+      if (!bankReceiver) errors.push('Bank penerima wajib dipilih');
+      if (!accountNumber) errors.push('Nomor rekening wajib diisi');
+      if (!recipientName) errors.push('Nama penerima wajib diisi');
+      if (!nik || nik.length !== 16 || !/^\d{16}$/.test(nik)) errors.push('NIK harus 16 digit angka');
+      if (!fullName) errors.push('Nama lengkap wajib diisi');
+      if (!dob) errors.push('Tanggal lahir wajib diisi');
+      if (!address) errors.push('Alamat wajib diisi');
+      if (!idCardFile.files?.[0]) errors.push('Foto KTP wajib diunggah');
+      if (!selfieFile.files?.[0]) errors.push('Selfie dengan KTP wajib diunggah');
+
+      if (errors.length) {
+        Swal.fire({
+          title: 'Validasi Gagal',
+          html: '<ul style="text-align:left">' + errors.map(e=>`<li>${e}</li>`).join('') + '</ul>',
+          icon: 'error',
+          confirmButtonText: 'OK',
+          buttonsStyling: false,
+          customClass: { popup: 'swal2-elegant', confirmButton: 'btn btn-danger' }
+        });
+        return;
+      }
+
+      const toBase64 = (file) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+      const payload = {
+        bankReceiver, accountNumber, recipientName,
+        nik, fullName, dob, address,
+        idCardBase64: await toBase64(idCardFile.files[0]),
+        selfieBase64: await toBase64(selfieFile.files[0]),
+        submittedAt: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch('/api/kyc', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Gagal kirim data');
+        Swal.fire({
+          title: 'Verifikasi Terkirim',
+          html: 'Data KTP & bank berhasil dikirim. Tim kami akan memproses verifikasi Anda.',
+          icon: 'success',
+          confirmButtonText: 'OK',
+          buttonsStyling: false,
+          customClass: { popup: 'swal2-elegant', confirmButton: 'btn btn-success' }
+        });
+        form.reset();
+        idCardPreview.style.display = 'none';
+        selfiePreview.style.display = 'none';
+      } catch (err) {
+        Swal.fire({
+          title: 'Terjadi Kesalahan',
+          html: 'Mohon coba lagi beberapa saat lagi.',
+          icon: 'error',
+          confirmButtonText: 'OK',
+          buttonsStyling: false,
+          customClass: { popup: 'swal2-elegant', confirmButton: 'btn btn-danger' }
+        });
+      }
+    });
+  }
 })();

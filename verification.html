@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V77 Asia — Verifikasi Identitas (KYC)</title>
+  <meta name="description" content="Form verifikasi identitas (KYC) untuk mengirim data KTP dan informasi bank penerima dengan tampilan elegan." />
+  <meta name="robots" content="noindex,follow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
+  <link href="assets/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-gradient" data-page="verify">
+  <header class="container py-4 d-flex justify-content-between align-items-center">
+    <a href="index.html" class="d-inline-flex align-items-center text-decoration-none brand">
+      <img src="assets/logo.svg" alt="V77 Asia" height="36" class="me-2" />
+      <span class="fw-bold brand-text">V77 Asia</span>
+    </a>
+    <div class="d-flex gap-2">
+      <a href="deposit.html" class="btn btn-outline-light btn-sm">Deposit</a>
+      <a href="index.html" class="btn btn-outline-light btn-sm">Keluar</a>
+    </div>
+  </header>
+
+  <main class="container py-3">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <div class="card glass-card shadow-lg border-0">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex align-items-center mb-3">
+              <img src="assets/favicon.svg" alt="verify" width="32" height="32" class="me-2" />
+              <h1 class="h4 fw-bold mb-0">Verifikasi Identitas (KYC)</h1>
+            </div>
+            <p class="text-secondary mb-4">Lengkapi data KTP dan informasi bank penerima untuk proses verifikasi. Pastikan data sesuai dengan identitas resmi Anda.</p>
+
+            <form id="kycForm" novalidate>
+              <!-- Bagian Bank seperti contoh foto -->
+              <h2 class="h6 fw-bold mb-3">Tarik dana ke</h2>
+              <div class="row g-3 mb-4">
+                <div class="col-12 col-md-4">
+                  <label class="form-label">Bank penerima</label>
+                  <select id="bankReceiver" class="form-select" required>
+                    <option value="" selected>Pilih</option>
+                    <option>BCA</option>
+                    <option>Mandiri</option>
+                    <option>BNI</option>
+                    <option>BRI</option>
+                    <option>Permata</option>
+                    <option>CIMB Niaga</option>
+                    <option>Danamon</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="form-label">Rekening bank penerima</label>
+                  <input id="accountNumber" type="text" class="form-control" placeholder="Masukkan nomor akun Rupiah Anda" required />
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="form-label">Nama penerima</label>
+                  <input id="recipientName" type="text" class="form-control" placeholder="Nama sesuai rekening" required />
+                </div>
+              </div>
+
+              <!-- Bagian KTP -->
+              <h2 class="h6 fw-bold mb-3">Data KTP</h2>
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-md-4">
+                  <label class="form-label">NIK</label>
+                  <input id="nik" type="text" class="form-control" placeholder="16 digit NIK" required />
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="form-label">Nama lengkap</label>
+                  <input id="fullName" type="text" class="form-control" placeholder="Sesuai KTP" required />
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="form-label">Tanggal lahir</label>
+                  <input id="dob" type="date" class="form-control" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Alamat</label>
+                  <input id="address" type="text" class="form-control" placeholder="Alamat sesuai KTP" required />
+                </div>
+              </div>
+
+              <!-- Upload KTP & Selfie -->
+              <div class="row g-3 mb-4">
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Foto KTP</label>
+                  <input id="idCardFile" type="file" class="form-control" accept="image/*" required />
+                  <div class="upload-preview mt-2 p-3 bg-soft rounded-3 text-center">
+                    <img id="idCardPreview" alt="Preview KTP" class="img-fluid rounded" style="max-height: 180px; display:none;" />
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Selfie dengan KTP</label>
+                  <input id="selfieFile" type="file" class="form-control" accept="image/*" required />
+                  <div class="upload-preview mt-2 p-3 bg-soft rounded-3 text-center">
+                    <img id="selfiePreview" alt="Preview Selfie" class="img-fluid rounded" style="max-height: 180px; display:none;" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary">Kirim Verifikasi</button>
+              </div>
+            </form>
+
+            <p class="text-secondary small mt-3">Data Anda akan digunakan untuk keperluan verifikasi akun. Dengan mengirimkan formulir ini, Anda menyetujui kebijakan privasi kami.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container py-4 text-center text-secondary small">
+    © <span id="year"></span> V77 Asia • Semua hak dilindungi.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/scripts.js"></script>
+</body>
+</html>

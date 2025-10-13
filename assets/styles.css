@@ -121,3 +121,9 @@ main.container { margin-top: 8px; }
 }
 .swal2-title { font-weight: 700 !important; }
 .swal2-icon.swal2-success { border-color: #10b981 !important; color: #10b981 !important; }
+
+/* Upload preview */
+.upload-preview {
+  border: 1px dashed #e5e7eb;
+}
+.upload-preview img { box-shadow: 0 8px 24px rgba(17,24,39,0.12); }
